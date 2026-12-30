@@ -19,7 +19,7 @@
   };
 
   let language = storage.get('alir-language', 'fa');
-  let theme = storage.get('alir-theme', 'dark');
+  let theme = storage.get('alir-theme', 'light');
   if (!translations[language]) language = 'fa';
   if (!['light','dark'].includes(theme)) theme = 'dark';
   const settingsDialog = $('#settingsDialog');
@@ -33,6 +33,7 @@
   function updateTheme(next) {
     theme = next === 'light' ? 'light' : 'dark';
     root.dataset.theme = theme; storage.set('alir-theme', theme);
+    const themeMeta = $('meta[name="theme-color"]'); if (themeMeta) themeMeta.content = theme === 'dark' ? '#171b18' : '#f4f3ef';
     $$('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme)));
   }
   function updateLanguage(next) {
@@ -40,7 +41,6 @@
     root.lang = language === 'fa' ? 'fa-IR' : 'en'; root.dir = language === 'fa' ? 'rtl' : 'ltr';
     document.body.classList.toggle('is-english', language === 'en'); storage.set('alir-language', language);
     $$('[data-i18n]').forEach(el => { const val = translations[language][el.dataset.i18n]; if (val !== undefined) el.innerHTML = val; });
-    $('#chatInput').placeholder = translations[language].chatPlaceholder;
     $('#quickLang').textContent = language === 'fa' ? 'EN' : 'فا';
     $$('[data-lang-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.langChoice === language)));
     const page=document.body.dataset.page||'home';
@@ -49,10 +49,7 @@
       en:{home:'Ali Ramezani | ALI.R — Web, Design & AI Creation',portfolio:'Portfolio | Ali Ramezani — ALI.R',services:'Services | Ali Ramezani — ALI.R',capabilities:'Capabilities | Ali Ramezani — ALI.R',about:'About Ali Ramezani | ALI.R',contact:'Contact | Ali Ramezani — ALI.R'}
     };
     document.title=pageTitles[language][page]||pageTitles[language].home;
-    // Update document metadata for the active language while preserving one canonical URL.
-    document.title = language === 'fa' ? 'علی رمضانی | ALI.R — طراحی وب، برنامه‌نویسی و تولید محتوای دیجیتال' : 'Ali Ramezani | ALI.R — Web Development, Design & AI Creation';
-    const description = $('meta[name="description"]');
-    if (description) description.content = language === 'fa' ? 'علی رمضانی | ALI.R؛ طراحی و توسعه وب‌سایت، برنامه‌نویسی، طراحی گرافیک، تولید تصویر و ویدئو با هوش مصنوعی و موشن‌گرافیک.' : 'Ali Ramezani | ALI.R — Web development, programming, graphic design, AI-assisted image and video creation, and motion graphics.';
+    window.dispatchEvent(new CustomEvent('site:languagechange',{detail:{language}}));
   }
   updateTheme(theme); updateLanguage(language);
 
@@ -70,93 +67,13 @@
   $$('[data-lang-choice]').forEach(button => button.addEventListener('click', () => updateLanguage(button.dataset.langChoice)));
   settingsDialog.addEventListener('click', event => { if (event.target === settingsDialog) settingsDialog.close(); });
 
-  // Gentle electronic ambient pad. It is silent until the visitor chooses to play it.
-  let audioContext=null,audioMaster=null,audioVoices=[],audioEnabled=false,chordTimer=null,chordIndex=0;
-  let volume=Number(storage.get('alir-volume','18'));
-  if(!Number.isFinite(volume))volume=18;
-  volume=Math.max(0,Math.min(100,volume));
-  const volumeSlider=$('#volumeSlider'),volumeValue=$('#volumeValue');
-  if(volumeSlider){volumeSlider.value=String(volume);if(volumeValue)volumeValue.value=volume+'%';}
-  const chords=[[130.81,164.81,196,246.94],[110,164.81,196,220],[87.31,130.81,174.61,220],[98,146.83,196,246.94]];
-  function renderMusicControls(){
-    ['#musicToggleSidebar','#musicToggleMobile','#soundToggle'].forEach(sel=>{
-      const button=$(sel);if(!button)return;
-      button.setAttribute('aria-pressed',String(audioEnabled));
-      if(sel==='#soundToggle')button.textContent=audioEnabled?translations[language].soundOn:translations[language].soundOff;
-      else button.setAttribute('aria-label',audioEnabled?translations[language].musicPause:translations[language].musicPlay);
-      button.classList.toggle('is-playing',audioEnabled);
-    });
-  }
-  function setMusicGain(){
-    if(!audioMaster||!audioContext)return;
-    const target=audioEnabled?(volume/100)*0.07:0;
-    audioMaster.gain.setTargetAtTime(target,audioContext.currentTime,1.15);
-    storage.set('alir-volume',String(volume));
-    if(volumeValue)volumeValue.value=volume+'%';
-  }
-  function nextChord(){
-    if(!audioContext||!audioVoices.length)return;
-    const chord=chords[chordIndex++%chords.length],now=audioContext.currentTime;
-    audioVoices.forEach((voice,i)=>voice.frequency.setTargetAtTime(chord[i],now,2.7));
-  }
-  function createAmbient(){
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx){toast(language==='fa'?'پخش موسیقی در این مرورگر پشتیبانی نمی‌شود.':'Audio is not supported in this browser.');return false;}
-    if(audioContext)return true;
-    audioContext=new Ctx();
-    const master=audioContext.createGain();master.gain.value=0;master.connect(audioContext.destination);audioMaster=master;
-    const filter=audioContext.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1050;filter.Q.value=.45;filter.connect(master);
-    const reverb=audioContext.createConvolver();
-    const impulseLength=Math.floor(audioContext.sampleRate*1.35);
-    const impulse=audioContext.createBuffer(2,impulseLength,audioContext.sampleRate);
-    for(let ch=0;ch<2;ch++){
-      const data=impulse.getChannelData(ch);
-      for(let i=0;i<impulseLength;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/impulseLength,3.3)*.18;
-    }
-    reverb.buffer=impulse;
-    const wet=audioContext.createGain();wet.gain.value=.18;reverb.connect(wet);wet.connect(master);
-    const dry=audioContext.createGain();dry.gain.value=.88;dry.connect(master);
-    filter.connect(dry);filter.connect(reverb);
-    const initial=chords[0];
-    initial.forEach((freq,i)=>{
-      const osc=audioContext.createOscillator();osc.type=i===0?'sine':'triangle';osc.frequency.value=freq;
-      const voiceGain=audioContext.createGain();voiceGain.gain.value=i===0?.12:.065;
-      osc.connect(voiceGain);voiceGain.connect(filter);osc.start();audioVoices.push(osc);
-    });
-    const bass=audioContext.createOscillator();bass.type='sine';bass.frequency.value=65.41;
-    const bassGain=audioContext.createGain();bassGain.gain.value=.035;bass.connect(bassGain);bassGain.connect(filter);bass.start();
-    return true;
-  }
-  async function toggleAmbient(){
-    if(!audioEnabled){
-      if(!createAmbient())return;
-      try{await audioContext.resume();}catch{toast(language==='fa'?'مرورگر اجازه پخش صدا نداد.':'The browser did not allow audio playback.');return;}
-      audioEnabled=true;setMusicGain();nextChord();
-      if(chordTimer)clearInterval(chordTimer);
-      chordTimer=setInterval(nextChord,9000);
-    }else{
-      audioEnabled=false;renderMusicControls();
-      if(chordTimer){clearInterval(chordTimer);chordTimer=null;}
-      setMusicGain();
-      window.setTimeout(()=>{if(!audioEnabled&&audioContext&&audioContext.state==='running')audioContext.suspend().catch(()=>{});},1500);
-    }
-    renderMusicControls();
-  }
-  ['#musicToggleSidebar','#musicToggleMobile','#soundToggle'].forEach(sel=>$(sel)?.addEventListener('click',toggleAmbient));
-  volumeSlider?.addEventListener('input',()=>{
-    volume=Number(volumeSlider.value);
-    if(volumeValue)volumeValue.value=volume+'%';
-    setMusicGain();
-  });
-  renderMusicControls();
-
   // Contact dialog and copy-to-clipboard controls.
   const contactDialog=$('#contactDialog');
-  $('.open-contact-dialog').forEach(button=>button.addEventListener('click',()=>contactDialog?.showModal()));
+  $$('.open-contact-dialog').forEach(button=>button.addEventListener('click',()=>contactDialog?.showModal()));
   $('#contactChannelsOpen')?.addEventListener('click',()=>contactDialog?.showModal());
   $('#contactDialogClose')?.addEventListener('click',()=>contactDialog?.close());
   contactDialog?.addEventListener('click',event=>{if(event.target===contactDialog)contactDialog.close();});
-  $('[data-copy-id]').forEach(button=>button.addEventListener('click',async()=>{
+  $$('[data-copy-id]').forEach(button=>button.addEventListener('click',async()=>{
     const value=button.dataset.copyId||'@alili139222';
     try{
       if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);
@@ -171,24 +88,166 @@
 
   // Open the matching item in the sidebar while every section uses its own HTML page.
   const currentPage=document.body.dataset.page||'home';
-  $('[data-page-link]').forEach(link=>link.classList.toggle('active',link.dataset.pageLink===currentPage));
-  const chatPanel = $('#chatPanel');
-  function setChatOpen(open) { chatPanel.classList.toggle('open', open); chatPanel.setAttribute('aria-hidden', String(!open)); $('#chatLauncher').setAttribute('aria-expanded', String(open)); if (open) $('#chatInput').focus(); }
-  $('#chatLauncher').addEventListener('click', () => setChatOpen(!chatPanel.classList.contains('open')));
-  $('#chatClose').addEventListener('click', () => setChatOpen(false));
-  function addChatMessage(text, kind) { const node = document.createElement('div'); node.className = `chat-message ${kind}`; node.textContent = text; $('#chatMessages').append(node); node.scrollIntoView({block:'nearest'}); }
-  function getLocalReply(input) {
-    const q = input.toLocaleLowerCase(); const t = translations[language];
-    if (/خدمت|سرویس|service|what do you do|چه کار/.test(q)) return t.servicesReply;
-    if (/پروژه|نمونه|portfolio|project|کارها/.test(q)) return t.projectsReply;
-    if (/ارتباط|تماس|تلگرام|contact|connect|راه ارتباط/.test(q)) return t.contactReply;
-    if (/ویدئو|ویدیو|موشن|video|motion|تبلیغ/.test(q)) return t.videoReply;
-    if (/سلام|hello|hi\b/.test(q)) return t.helloReply;
-    return t.unknownReply;
-  }
-  function submitChat(text) { const cleaned = text.trim(); if (!cleaned) return; addChatMessage(cleaned,'user'); $('#chatInput').value = ''; window.setTimeout(() => addChatMessage(getLocalReply(cleaned),'assistant'), 220); }
-  $('#chatForm').addEventListener('submit', event => { event.preventDefault(); submitChat($('#chatInput').value); });
-  $$('.chat-suggestions button').forEach(button => button.addEventListener('click', () => submitChat(button.dataset.question === 'services' ? translations[language].chatSuggest1 : translations[language].chatSuggest2)));
+  $$('[data-page-link]').forEach(link=>link.classList.toggle('active',link.dataset.pageLink===currentPage));
 
-  // Navigation is page-based; no scroll observers or animation work runs while scrolling.\n    document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeSidebar(); setChatOpen(false); } });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSidebar(); });
+
+  async function loadWorks() {
+    const grid = $('#projectGrid');
+    const filters = $('#projectFilters');
+    if (!grid || !filters) return;
+    const originalCards = [...grid.children];
+    const labels = {
+      fa: { all: 'همه', website: 'وب‌سایت', video: 'ویدئو', image: 'تصویر', open: 'مشاهده کار' },
+      en: { all: 'All', website: 'Websites', video: 'Video', image: 'Images', open: 'View work' }
+    };
+    let items = [];
+    let activeType = 'all';
+    try {
+      const response = await fetch(new URL('./works.json', document.baseURI), { cache: 'no-cache' });
+      if (!response.ok) throw new Error('works.json could not be loaded');
+      const data = await response.json();
+      if (!Array.isArray(data)) throw new Error('works.json must contain an array');
+      items = data.filter(item => item && ['website', 'video', 'image'].includes(item.type));
+    } catch (error) {
+      console.error('Portfolio data unavailable:', error);
+    }
+
+    const languageNow = () => root.lang.startsWith('en') ? 'en' : 'fa';
+    const localText = (item, key, language) => item[key + (language === 'en' ? 'En' : 'Fa')] || item[key + (language === 'en' ? 'Fa' : 'En')] || '';
+    const safeAsset = value => {
+      if (typeof value !== 'string' || !value.trim()) return '';
+      try { const url = new URL(value, document.baseURI); return url.origin === location.origin ? url.href : ''; }
+      catch { return ''; }
+    };
+    const safeLink = value => {
+      if (typeof value !== 'string' || !value.trim()) return '';
+      try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : ''; }
+      catch { return ''; }
+    };
+
+    function addFallbackArt(container, title, type) {
+      container.classList.add('work-art--fallback');
+      const frame = document.createElement('span');
+      frame.className = 'work-window';
+      frame.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 3; i++) {
+        const dot = document.createElement('i');
+        frame.append(dot);
+      }
+      const label = document.createElement('span');
+      label.className = 'art-overline';
+      label.textContent = type.toUpperCase();
+      const heading = document.createElement('strong');
+      heading.className = 'art-title';
+      heading.textContent = title;
+      container.append(frame, label, heading);
+    }
+
+    function createCard(item, language) {
+      const title = localText(item, 'title', language).trim();
+      const description = localText(item, 'description', language).trim();
+      const card = document.createElement('article');
+      card.className = 'project-card work-card';
+      card.dataset.workType = item.type;
+      const cover = safeAsset(item.cover);
+      const media = safeAsset(item.media);
+      const website = safeLink(item.url);
+      let art = document.createElement('div');
+      art.className = 'project-art work-art';
+
+      if (item.type === 'video' && media) {
+        const video = document.createElement('video');
+        video.src = media;
+        video.controls = true;
+        video.preload = 'none';
+        video.playsInline = true;
+        video.setAttribute('aria-label', title);
+        if (cover) video.poster = cover;
+        art.append(video);
+      } else {
+        const imagePath = item.type === 'image' ? (media || cover) : cover;
+        const href = item.type === 'website' ? website : (item.type === 'image' ? imagePath : '');
+        const visual = href ? document.createElement('a') : art;
+        if (href) {
+          visual.className = 'project-art work-art';
+          visual.href = href;
+          visual.target = '_blank';
+          visual.rel = 'noopener noreferrer';
+          visual.setAttribute('aria-label', title);
+        }
+        if (imagePath) {
+          const image = document.createElement('img');
+          image.src = imagePath;
+          image.alt = localText(item, 'alt', language) || title;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          visual.append(image);
+        } else {
+          addFallbackArt(visual, title, item.type);
+        }
+        if (href) art = visual;
+      }
+
+      const info = document.createElement('div');
+      info.className = 'project-info';
+      const meta = document.createElement('div');
+      meta.className = 'project-meta';
+      const typeLabel = document.createElement('span');
+      typeLabel.textContent = labels[language][item.type];
+      const year = document.createElement('span');
+      year.textContent = item.year ? String(item.year) : '';
+      meta.append(typeLabel, year);
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const copy = document.createElement('p');
+      copy.textContent = description;
+      info.append(meta, heading, copy);
+      const footer = document.createElement('div');
+      footer.className = 'project-foot';
+      const category = document.createElement('span');
+      category.textContent = item.type === 'website' ? 'WEB PROJECT' : item.type.toUpperCase();
+      footer.append(category);
+      const actionHref = item.type === 'website' ? website : (item.type === 'image' ? media || cover : '');
+      if (actionHref) {
+        const action = document.createElement('a');
+        action.href = actionHref;
+        action.target = '_blank';
+        action.rel = 'noopener noreferrer';
+        action.textContent = labels[language].open;
+        footer.append(action);
+      }
+      info.append(footer);
+      card.append(art, info);
+      return card;
+    }
+
+    function render() {
+      const language = languageNow();
+      filters.replaceChildren();
+      for (const type of ['all', 'website', 'video', 'image']) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.filter = type;
+        button.setAttribute('aria-pressed', String(activeType === type));
+        button.textContent = labels[language][type];
+        filters.append(button);
+      }
+      grid.replaceChildren(...originalCards);
+      for (const item of items) grid.append(createCard(item, language));
+      for (const card of grid.querySelectorAll('.project-card')) {
+        card.hidden = activeType !== 'all' && card.dataset.workType !== activeType;
+      }
+    }
+
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-filter]');
+      if (!button) return;
+      activeType = button.dataset.filter;
+      render();
+    });
+    window.addEventListener('site:languagechange', render);
+    render();
+  }
+  loadWorks();
 })();
