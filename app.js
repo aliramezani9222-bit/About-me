@@ -67,7 +67,6 @@
   $$('[data-lang-choice]').forEach(button => button.addEventListener('click', () => updateLanguage(button.dataset.langChoice)));
   settingsDialog.addEventListener('click', event => { if (event.target === settingsDialog) settingsDialog.close(); });
 
-  // Gentle electronic ambient pad. It is silent until the visitor chooses to play it.
   // Contact dialog and copy-to-clipboard controls.
   const contactDialog=$('#contactDialog');
   $$('.open-contact-dialog').forEach(button=>button.addEventListener('click',()=>contactDialog?.showModal()));
