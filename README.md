@@ -2,6 +2,10 @@
 
 نمونه‌کارها از فایل `works.json` خوانده می‌شوند. فایل‌های رسانه را در `assets/works/` بارگذاری کن، سپس مشخصات و مسیر فایل‌ها را در آرایهٔ JSON ثبت کن. پس از ثبت تغییر، GitHub Pages سایت را خودکار منتشر می‌کند.
 
+## ترتیب نمایش
+
+هر مورد باید `dateAdded` با قالب `YYYY-MM-DD` داشته باشد. نمونه‌کارهای تاریخ‌دار جدیدتر بالاتر می‌آیند؛ اگر تاریخ دو مورد یکسان بود، موردی که پایین‌تر به آرایه اضافه شده بالاتر نمایش داده می‌شود. تاریخ نمونه‌های کد را با تاریخ واقعی افزودن کارت عوض کن.
+
 ## پیش‌نمایش‌ها
 
 برای هر پروژه یک تصویر پیش‌نمایش بساز و آن را در پوشهٔ `assets/works/` بگذار. مثال‌های آمادهٔ ویدئو و پوستر پایین همین صفحه را کپی کن و مقدارها را با فایل‌های خودت عوض کن. این تصویر به‌عنوان پیش‌نمایش کارت نشان داده می‌شود. WebP با عرض حدود 1200 پیکسل برای جلدها مناسب است. نام فایل را انگلیسی، کوتاه و بدون فاصله انتخاب کن.
@@ -28,6 +32,7 @@
   "cover": "assets/works/ai-business-intro-cover.webp",
   "media": "assets/works/ai-business-intro.mp4",
   "year": 2026,
+  "dateAdded": "2026-12-31",
   "altFa": "تصویر جلد ویدئوی معرفی کسب‌وکار",
   "altEn": "Cover image for an AI business introduction video"
 }
@@ -48,6 +53,7 @@
   "cover": "assets/works/business-poster-preview.webp",
   "media": "assets/works/business-poster.webp",
   "year": 2026,
+  "dateAdded": "2026-12-31",
   "altFa": "پیش‌نمایش پوستر معرفی کسب‌وکار",
   "altEn": "Preview of a business introduction poster"
 }
@@ -68,6 +74,7 @@
   "cover": "assets/works/studio-website.webp",
   "url": "https://example.com/",
   "year": 2026,
+  "dateAdded": "2026-12-31",
   "altFa": "نمای صفحهٔ اصلی وب‌سایت استودیو",
   "altEn": "Studio website homepage preview"
 }

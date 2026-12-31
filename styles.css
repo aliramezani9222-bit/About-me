@@ -12,3 +12,5 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{letter-spacing:0}
 
 .project-cover{display:block;width:calc(100% + 48px);height:auto;aspect-ratio:1.6;object-fit:cover;margin:-24px -24px 18px;border-radius:20px 20px 13px 13px;border:1px solid var(--line)}.home-projects .feature-card{padding-bottom:24px}.home-projects .project-cover{aspect-ratio:1.55}.card-action-button{padding:0;border:0;background:none;font:inherit;cursor:pointer}.card-action-button:hover{color:var(--blue)}
 @media(max-width:680px){.project-cover{width:calc(100% + 42px);margin:-21px -21px 16px}.home-projects .project-cover{aspect-ratio:1.62}}
+
+.copyright{display:block;margin-top:6px;color:var(--muted);font-size:11px}

@@ -6,7 +6,8 @@
 
 1. فایل کم‌حجم را در پوشهٔ [assets/works](assets/works/) آپلود کن. نام فایل را کوتاه، انگلیسی و بدون فاصله بگذار؛ مثلاً `company-intro-cover.webp`.
 2. فایل [works.json](works.json) را باز کن و یک شیء جدید داخل آرایه اضافه کن.
-3. تغییرات را در شاخهٔ `main` ذخیره کن. بعد از انتشار GitHub Pages، کارت به صفحهٔ «نمونه‌کارها» اضافه می‌شود.
+3. مقدار `dateAdded` را با تاریخ واقعی افزودن کارت به قالب `YYYY-MM-DD` عوض کن؛ موردهای جدیدتر بالاتر نمایش داده می‌شوند. اگر دو کار تاریخ یکسان دارند، موردی که پایین‌تر در آرایه است بالاتر می‌آید.
+4. تغییرات را در شاخهٔ `main` ذخیره کن. بعد از انتشار GitHub Pages، کارت به صفحهٔ «نمونه‌کارها» اضافه می‌شود.
 
 ## ویدئو
 
@@ -25,6 +26,7 @@
   "cover": "assets/works/ai-business-intro-cover.webp",
   "media": "assets/works/ai-business-intro.mp4",
   "year": 2026,
+  "dateAdded": "2026-12-31",
   "altFa": "تصویر جلد ویدئوی معرفی کسب‌وکار",
   "altEn": "Cover image for an AI business introduction video"
 }
@@ -45,6 +47,7 @@
   "cover": "assets/works/business-poster-preview.webp",
   "media": "assets/works/business-poster.webp",
   "year": 2026,
+  "dateAdded": "2026-12-31",
   "altFa": "پیش‌نمایش پوستر معرفی کسب‌وکار",
   "altEn": "Preview of a business introduction poster"
 }
