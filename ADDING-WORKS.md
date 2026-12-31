@@ -12,35 +12,41 @@
 
 برای سرعت و سازگاری از MP4 با کدگذاری H.264 استفاده کن. فایل ویدئو را فشرده کن و یک جلد WebP جداگانه هم کنار آن بگذار. پخش با کنترل‌های خود ویدئو انجام می‌شود و خودکار شروع نمی‌شود.
 
+این کد را کپی کن و نام فایل‌ها، عنوان و توضیحات را با نمونه‌کار خودت عوض کن. مسیرهای `cover` و `media` باید با محل فایل‌هایی که آپلود کرده‌ای یکی باشند.
+
 ```json
 {
-  "id": "company-intro",
+  "id": "ai-business-intro",
   "type": "video",
-  "titleFa": "ساخت ویدئوی معرفی شرکت",
-  "titleEn": "Company introduction video",
-  "descriptionFa": "تدوین و ساخت ویدئوی معرفی شرکت.",
-  "descriptionEn": "Editing and production of a company introduction video.",
-  "cover": "assets/works/company-intro-cover.webp",
-  "media": "assets/works/company-intro.mp4",
-  "year": 2026
+  "titleFa": "ویدئوی معرفی کسب‌وکار",
+  "titleEn": "AI business introduction video",
+  "descriptionFa": "ساخت ویدئوی معرفی کسب‌وکار با کمک هوش مصنوعی.",
+  "descriptionEn": "An AI-assisted introduction video for a business.",
+  "cover": "assets/works/ai-business-intro-cover.webp",
+  "media": "assets/works/ai-business-intro.mp4",
+  "year": 2026,
+  "altFa": "تصویر جلد ویدئوی معرفی کسب‌وکار",
+  "altEn": "Cover image for an AI business introduction video"
 }
 ```
 
-## تصویر
+## پوستر و تصویر
 
 `cover` و `media` هر دو به تصویر اشاره می‌کنند. با انتخاب تصویر، فایل کامل باز می‌شود.
 
 ```json
 {
-  "id": "campaign-poster",
+  "id": "business-poster",
   "type": "image",
-  "titleFa": "پوستر کمپین",
-  "titleEn": "Campaign poster",
-  "descriptionFa": "طراحی پوستر برای معرفی کمپین.",
-  "descriptionEn": "A poster designed to introduce a campaign.",
-  "cover": "assets/works/campaign-poster.webp",
-  "media": "assets/works/campaign-poster.webp",
-  "year": 2026
+  "titleFa": "پوستر معرفی کسب‌وکار",
+  "titleEn": "Business introduction poster",
+  "descriptionFa": "طراحی پوستر برای معرفی کسب‌وکار یا خدمت.",
+  "descriptionEn": "A poster designed to introduce a business or service.",
+  "cover": "assets/works/business-poster-preview.webp",
+  "media": "assets/works/business-poster.webp",
+  "year": 2026,
+  "altFa": "پیش‌نمایش پوستر معرفی کسب‌وکار",
+  "altEn": "Preview of a business introduction poster"
 }
 ```
 

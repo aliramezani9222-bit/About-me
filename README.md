@@ -4,7 +4,7 @@
 
 ## پیش‌نمایش‌ها
 
-برای هر پروژه یک تصویر جلد بساز و آن را در پوشهٔ `assets/works/` بگذار. این تصویر به‌عنوان پیش‌نمایش کارت نشان داده می‌شود. WebP با عرض حدود 1200 پیکسل برای جلدها مناسب است. نام فایل را انگلیسی، کوتاه و بدون فاصله انتخاب کن.
+برای هر پروژه یک تصویر پیش‌نمایش بساز و آن را در پوشهٔ `assets/works/` بگذار. مثال‌های آمادهٔ ویدئو و پوستر پایین همین صفحه را کپی کن و مقدارها را با فایل‌های خودت عوض کن. این تصویر به‌عنوان پیش‌نمایش کارت نشان داده می‌شود. WebP با عرض حدود 1200 پیکسل برای جلدها مناسب است. نام فایل را انگلیسی، کوتاه و بدون فاصله انتخاب کن.
 
 رفتار دکمهٔ کارت با نوع پروژه فرق دارد:
 - **وب‌سایت:** تصویر جلد دیده می‌شود؛ کلیک، وب‌سایت را باز می‌کند.
@@ -15,39 +15,41 @@
 
 فایل را کم‌حجم و با فرمت MP4 و کدگذاری H.264 خروجی بگیر. جلد را جداگانه و در قالب WebP آماده کن. ویدئو فقط پس از انتخاب کاربر وارد پلیر می‌شود و خودکار پخش نمی‌شود.
 
+این کد را کپی کن و نام فایل‌ها، عنوان و توضیحات را با نمونه‌کار خودت عوض کن. مسیرهای `cover` و `media` باید با محل فایل‌هایی که آپلود کرده‌ای یکی باشند.
+
 ```json
 {
-  "id": "studio-intro",
+  "id": "ai-business-intro",
   "type": "video",
-  "titleFa": "ساخت ویدئوی معرفی استودیو",
-  "titleEn": "Studio introduction video",
-  "descriptionFa": "ایده‌پردازی، تدوین و ساخت ویدئوی معرفی استودیو.",
-  "descriptionEn": "Concept, editing and production of a studio introduction video.",
-  "cover": "assets/works/studio-cover.webp",
-  "media": "assets/works/studio-intro.mp4",
+  "titleFa": "ویدئوی معرفی کسب‌وکار",
+  "titleEn": "AI business introduction video",
+  "descriptionFa": "ساخت ویدئوی معرفی کسب‌وکار با کمک هوش مصنوعی.",
+  "descriptionEn": "An AI-assisted introduction video for a business.",
+  "cover": "assets/works/ai-business-intro-cover.webp",
+  "media": "assets/works/ai-business-intro.mp4",
   "year": 2026,
-  "altFa": "تصویر پیش‌نمایش ویدئوی معرفی استودیو",
-  "altEn": "Preview image for the studio introduction video"
+  "altFa": "تصویر جلد ویدئوی معرفی کسب‌وکار",
+  "altEn": "Cover image for an AI business introduction video"
 }
 ```
 
-## تصویر
+## پوستر و تصویر
 
 `cover` تصویر کوچک پیش‌نمایش و `media` فایل کامل است. این دو می‌توانند یک فایل باشند یا دو خروجی متفاوت.
 
 ```json
 {
-  "id": "studio-poster",
+  "id": "business-poster",
   "type": "image",
-  "titleFa": "پوستر معرفی استودیو",
-  "titleEn": "Studio introduction poster",
-  "descriptionFa": "طراحی پوستر معرفی استودیو.",
-  "descriptionEn": "A poster designed to introduce the studio.",
-  "cover": "assets/works/studio-poster-preview.webp",
-  "media": "assets/works/studio-poster-full.webp",
+  "titleFa": "پوستر معرفی کسب‌وکار",
+  "titleEn": "Business introduction poster",
+  "descriptionFa": "طراحی پوستر برای معرفی کسب‌وکار یا خدمت.",
+  "descriptionEn": "A poster designed to introduce a business or service.",
+  "cover": "assets/works/business-poster-preview.webp",
+  "media": "assets/works/business-poster.webp",
   "year": 2026,
-  "altFa": "پوستر آبی معرفی استودیو",
-  "altEn": "Blue studio introduction poster"
+  "altFa": "پیش‌نمایش پوستر معرفی کسب‌وکار",
+  "altEn": "Preview of a business introduction poster"
 }
 ```
 
