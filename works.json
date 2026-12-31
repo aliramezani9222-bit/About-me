@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "id": "nabz-salem",
+    "type": "website",
+    "titleFa": "نبض سالم",
+    "titleEn": "Nabz Salem",
+    "descriptionFa": "پروژه‌ای آموزشی برای یادگیری مهارت‌های زندگی و تمرین‌های هدایت‌شده.",
+    "descriptionEn": "An educational project for life skills and guided practice.",
+    "cover": "assets/works/covers/nabz-salem.svg",
+    "url": "https://aliramezani9222-bit.github.io/nabz-salem/",
+    "year": 2026,
+    "altFa": "پیش‌نمایش طراحی پروژهٔ آموزشی نبض سالم",
+    "altEn": "Visual preview of the Nabz Salem education project"
+  },
+  {
+    "id": "naghshino",
+    "type": "website",
+    "titleFa": "نقشینو",
+    "titleEn": "Naghshino",
+    "descriptionFa": "ابزاری خلاقانه برای طراحی و ساخت پس‌زمینه‌های دیجیتال.",
+    "descriptionEn": "A creative tool for designing and making digital wallpapers.",
+    "cover": "assets/works/covers/naghshino.svg",
+    "url": "https://aliramezani9222-bit.github.io/naghshino/",
+    "year": 2026,
+    "altFa": "پیش‌نمایش ابزار طراحی پس‌زمینهٔ نقشینو",
+    "altEn": "Visual preview of the Naghshino wallpaper design tool"
+  },
+  {
+    "id": "daghigh-yar",
+    "type": "website",
+    "titleFa": "دقیق‌یار",
+    "titleEn": "Daghighyar",
+    "descriptionFa": "ابزاری برای برنامه‌ریزی مطالعه، تمرین و پیگیری پیشرفت.",
+    "descriptionEn": "A tool for study planning, practice and progress tracking.",
+    "cover": "assets/works/covers/daghigh-yar.svg",
+    "url": "https://aliramezani9222-bit.github.io/daghigh-yar/",
+    "year": 2026,
+    "altFa": "پیش‌نمایش برنامه‌ریز مطالعهٔ دقیق‌یار",
+    "altEn": "Visual preview of the Daghighyar study planner"
+  }
+]
